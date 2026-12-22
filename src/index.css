@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Royal Indian Wedding design system. All colours are HSL channel triplets. */
+
+@layer base {
+  :root {
+    /* Brand palette */
+    --maroon: 355 61% 30%;
+    --maroon-deep: 355 62% 12%;
+    --gold: 46 65% 52%;
+    --gold-light: 45 82% 72%;
+    --gold-deep: 40 72% 30%;
+    --marigold: 36 95% 52%;
+    --ivory: 43 100% 95%;
+    --blush: 350 75% 88%;
+    --emerald: 162 67% 18%;
+    --royal: 227 59% 27%;
+    --champagne: 40 69% 87%;
+    --rosegold: 351 34% 57%;
+    --heart-red: 350 82% 46%;
+    --heart-pink: 338 88% 72%;
+
+    /* Semantic tokens */
+    --background: var(--ivory);
+    --foreground: 355 45% 16%;
+    --card: 43 100% 97%;
+    --card-foreground: 355 45% 16%;
+    --popover: 43 100% 97%;
+    --popover-foreground: 355 45% 16%;
+    --primary: var(--maroon);
+    --primary-foreground: var(--ivory);
+    --secondary: var(--champagne);
+    --secondary-foreground: 355 45% 16%;
+    --muted: 40 60% 90%;
+    --muted-foreground: 355 22% 32%;
+    --accent: var(--champagne);
+    --accent-foreground: 355 45% 16%;
+    --destructive: 0 70% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 42 55% 76%;
+    --input: 42 55% 70%;
+    --ring: var(--gold);
+    --radius: 0.5rem;
+
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold-light)) 0%, hsl(var(--gold)) 45%, hsl(var(--gold-deep)) 100%);
+    --gradient-royal: radial-gradient(ellipse at top, hsl(var(--maroon)) 0%, hsl(var(--maroon-deep)) 70%);
+    --shadow-gold: 0 8px 28px -8px hsl(var(--gold) / 0.55);
+    --shadow-gold-lg: 0 14px 44px -8px hsl(var(--gold) / 0.75);
+    --shadow-elegant: 0 24px 60px -24px hsl(var(--maroon-deep) / 0.45);
+
+    --sidebar-background: var(--ivory);
+    --sidebar-foreground: 355 45% 16%;
+    --sidebar-primary: var(--maroon);
+    --sidebar-primary-foreground: var(--ivory);
+    --sidebar-accent: var(--champagne);
+    --sidebar-accent-foreground: 355 45% 16%;
+    --sidebar-border: 42 55% 76%;
+    --sidebar-ring: var(--gold);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans font-light antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@layer components {
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Ivory invitation card with a double gold border */
+  .royal-card {
+    background: hsl(var(--card));
+    box-shadow:
+      0 0 0 1px hsl(var(--gold) / 0.7),
+      0 0 0 6px hsl(var(--card)),
+      0 0 0 7px hsl(var(--gold) / 0.4),
+      var(--shadow-elegant);
+  }
+
+  /* Jali / mehendi lattice pattern, tinted by currentColor */
+  .bg-jali {
+    background-image:
+      radial-gradient(circle at center, transparent 11px, hsl(var(--gold) / 0.16) 12px, transparent 13px),
+      radial-gradient(circle at center, transparent 11px, hsl(var(--gold) / 0.16) 12px, transparent 13px),
+      radial-gradient(circle at center, hsl(var(--gold) / 0.22) 1.5px, transparent 2px);
+    background-size: 36px 36px, 36px 36px, 18px 18px;
+    background-position: 0 0, 18px 18px, 0 0;
+  }
+
+  /* Golden shine sweep on buttons */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, hsl(var(--ivory) / 0.75) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s ease;
+  }
+  .btn-shine:hover::after,
+  .btn-shine:focus-visible::after {
+    transform: translateX(120%);
+  }
+
+  .royal-input {
+    @apply border-gold/50 bg-card text-foreground placeholder:text-muted-foreground/70;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .royal-input:focus-visible {
+    border-color: hsl(var(--gold));
+    box-shadow: 0 0 0 3px hsl(var(--gold) / 0.25), 0 0 22px -2px hsl(var(--gold) / 0.55);
+    outline: none;
+  }
+
+  /* Falling petals */
+  .petal {
+    position: absolute;
+    top: -8vh;
+    border-radius: 100% 0 100% 0;
+    opacity: 0.85;
+    will-change: transform;
+    animation: petal-fall linear infinite;
+  }
+  .petal-once { animation-iteration-count: 1; animation-fill-mode: both; opacity: 0.95; }
+
+  /* Hearts rising from the bottom of the screen */
+  .heart {
+    position: absolute;
+    bottom: -8vh;
+    opacity: 0;
+    will-change: transform;
+    animation: heart-rise linear infinite both;
+  }
+
+  /* Golden sparkles */
+  .sparkle {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, hsl(var(--ivory)) 0%, hsl(var(--gold-light)) 45%, transparent 72%);
+    box-shadow: 0 0 8px 1px hsl(var(--gold) / 0.7);
+    opacity: 0;
+    animation: twinkle ease-in-out infinite;
+  }
+
+  /* Diya flame */
+  .diya-flame {
+    width: 10px;
+    height: 18px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(ellipse at 50% 70%, hsl(var(--ivory)) 0%, hsl(var(--gold-light)) 40%, hsl(var(--marigold)) 85%);
+    box-shadow: 0 0 18px 6px hsl(var(--marigold) / 0.55), 0 0 50px 16px hsl(var(--gold) / 0.25);
+    transform-origin: 50% 100%;
+    animation: flicker 2.4s ease-in-out infinite;
+  }
+
+  .festive-bulb {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: currentColor;
+    box-shadow: 0 0 14px 4px currentColor;
+    animation: bulb-blink 1.8s ease-in-out infinite;
+  }
+
+  .eq-bar {
+    width: 6px;
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--gradient-gold);
+    transform-origin: bottom;
+    transform: scaleY(0.18);
+    animation: equalize 0.9s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  .eq-playing .eq-bar {
+    animation-play-state: running;
+  }
+
+  .dot-glow {
+    box-shadow: 0 0 0 5px hsl(var(--gold) / 0.15), 0 0 22px 3px hsl(var(--gold) / 0.55);
+  }
+}
+
+/* Petal colours sit outside the layer because their class names are built at runtime. */
+.petal-0 { background: linear-gradient(135deg, hsl(var(--blush)), hsl(var(--rosegold))); }
+.petal-1 { background: linear-gradient(135deg, hsl(var(--rosegold)), hsl(var(--maroon))); }
+.petal-2 { background: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--marigold))); }
+.petal-3 { background: linear-gradient(135deg, hsl(var(--ivory)), hsl(var(--blush))); }
+
+@keyframes heart-rise {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  12% { opacity: 0.9; }
+  50% { transform: translate3d(calc(var(--drift) * -0.6), -58vh, 0) scale(1); opacity: 0.9; }
+  100% { transform: translate3d(var(--drift), -118vh, 0) scale(1.1); opacity: 0; }
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(calc(var(--drift) * -0.5), 58vh, 0) rotate(250deg); }
+  100% { transform: translate3d(var(--drift), 118vh, 0) rotate(540deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+  30% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.92; }
+  60% { transform: scale(0.95, 1.1) rotate(-1deg); opacity: 1; }
+}
+@keyframes bulb-blink {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes equalize {
+  from { transform: scaleY(0.18); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .petal, .sparkle, .heart { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
